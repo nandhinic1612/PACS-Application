@@ -1,0 +1,128 @@
+﻿.master-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+/* Header */
+
+.master-header {
+  background-color: #10243c;
+  color: white;
+  padding: 20px 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+.brand p {
+  margin: 5px 0 0;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.user-info {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Navigation Bar */
+
+.master-navbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  background-color: #1e3a5f;
+  padding: 0 25px;
+}
+
+.nav-link {
+  display: block;
+  padding: 16px 20px;
+  color: white;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: #31547d;
+}
+
+/* Dropdown Menus */
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 240px;
+  background-color: white;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 13px 16px;
+  color: #334155;
+  text-decoration: none;
+  font-size: 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.dropdown-content a:hover,
+.dropdown-content a.active {
+  background-color: #e2e8f0;
+  color: #183153;
+}
+
+/* Sign Out Button */
+
+.signout-button {
+  margin-left: auto;
+  padding: 10px 20px;
+  background-color: #b91c1c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.signout-button:hover {
+  background-color: #991b1b;
+}
+
+/* Blank Content Area */
+
+.master-content {
+  flex: 1;
+  padding: 30px;
+  background-color: #ffffff;
+}
+
+/* Footer */
+
+.master-footer {
+  background-color: #10243c;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 15px;
+  font-size: 13px;
+}

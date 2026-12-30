@@ -1,0 +1,37 @@
+﻿
+# Java build files
+target/
+*.class
+
+# React build files
+node_modules/
+dist/
+
+# IDE configuration
+.idea/
+*.iml
+.vscode/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local configuration
+application-local.yaml
+application-local.properties
+
+# Logs
+*.log
+
+# Private keys and keystores
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
