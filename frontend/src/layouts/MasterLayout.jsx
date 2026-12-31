@@ -1,6 +1,7 @@
 ﻿import { useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import "./MasterLayout.css";
+import logo from "../assets/images/logo.png";
 
 function MasterLayout({ username, onLogout }) {
 
@@ -49,14 +50,28 @@ function MasterLayout({ username, onLogout }) {
     <div className="master-layout">
 
       <header className="master-header">
+
         <div className="brand">
-          <h1>PACS</h1>
-          <p>Physical Access Control System</p>
+
+          <div className="logo-container">
+            <img
+              src={logo}
+              alt="CAIR DRDO Logo"
+              className="brand-logo"
+            />
+          </div>
+
+          <div className="brand-text">
+            <h1>PACS</h1>
+            <p>Physical Access Control System</p>
+          </div>
+
         </div>
 
         <div className="user-info">
           Welcome, {username}
         </div>
+
       </header>
 
       <nav className="master-navbar">
