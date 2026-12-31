@@ -8,9 +8,9 @@ import {
   Navigate
 } from "react-router-dom";
 
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
-import PlaceholderPage from "./pages/PlaceholderPage";
+import Login from "./pages/Login.js";
+import Dashboard from "./pages/Dashboard.js";
+import PlaceholderPage from "./pages/PlaceholderPage.js";
 import MasterLayout from "./layouts/MasterLayout";
 
 function App() {
