@@ -12,6 +12,10 @@ import Login from "./pages/Login.js";
 import Dashboard from "./pages/Dashboard.js";
 import PlaceholderPage from "./pages/PlaceholderPage.js";
 import MasterLayout from "./layouts/MasterLayout";
+import DepartmentMaster from "./pages/masters/DepartmentMaster.js";
+import ViewDepartments from "./pages/view/ViewDepartments.js";
+import RoomMaster from "./pages/masters/RoomMaster.js";
+import ViewRooms from "./pages/view/ViewRooms.js";
 
 function App() {
 
@@ -75,6 +79,14 @@ function App() {
             path="/masters/end-entity"
             element={<PlaceholderPage />}
           />
+          <Route
+            path="/masters/departments"
+            element={<DepartmentMaster username={username} />}
+            />
+          <Route
+            path="/masters/rooms"
+            element={<RoomMaster username={username} />}
+          />
 
           {/* View Pages */}
 
@@ -97,6 +109,16 @@ function App() {
             path="/view/revoked"
             element={<PlaceholderPage />}
           />
+          <Route
+            path="/view/departments"
+            element={<ViewDepartments />}
+          />
+
+          <Route
+            path="/view/rooms"
+            element={<ViewRooms />}
+          />
+
 
           {/* Administration */}
 

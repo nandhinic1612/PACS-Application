@@ -1,6 +1,7 @@
 
 package com.PACS.pacs_backend.config;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -36,7 +37,27 @@ public class SecurityConfig {
                         session.sessionCreationPolicy(
                                 SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        .dispatcherTypeMatchers(
+                                DispatcherType.ERROR
+                        ).permitAll()
+
                         .requestMatchers("/api/login").permitAll()
+
+                        // Department APIs - temporary testing
+                        .requestMatchers(
+                                "/api/saveDepartment",
+                                "/api/getAllDepartments",
+                                "/api/getDepartmentById/*",
+                                "/api/updateDepartment/*",
+                                "/api/deactivateDepartment/*",
+                                "/api/deleteDepartment/*",
+                                "/api/saveRoom",
+                                "/api/getAllRooms",
+                                "/api/getRoomById/*",
+                                "/api/updateRoom/*",
+                                "/api/deactivateRoom/*"
+                        ).permitAll()
+
                         .anyRequest().denyAll()
                 );
 
@@ -53,7 +74,7 @@ public class SecurityConfig {
                 List.of("http://localhost:5173"));
 
         configuration.setAllowedMethods(
-                List.of("POST", "OPTIONS"));
+                List.of("POST","GET","PUT","DELETE", "OPTIONS"));
 
         configuration.setAllowedHeaders(
                 List.of("Content-Type"));
@@ -62,7 +83,7 @@ public class SecurityConfig {
                 new UrlBasedCorsConfigurationSource();
 
         source.registerCorsConfiguration(
-                "/api/login", configuration);
+                "/api/**", configuration);  //CORS configuration applies to all API endpoints
 
         return source;
     }

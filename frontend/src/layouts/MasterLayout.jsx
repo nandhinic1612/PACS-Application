@@ -12,6 +12,8 @@ function MasterLayout({ username, onLogout }) {
       name: "Masters",
       items: [
         { name: "User Master", path: "/masters/users" },
+        { name: "Department Master", path: "/masters/departments" },
+        { name: "Room Master", path: "/masters/rooms" },
         { name: "CA Master", path: "/masters/ca" },
         { name: "Certificate Profile", path: "/masters/certificate-profile" },
         { name: "End Entity Profile", path: "/masters/end-entity" }
@@ -21,6 +23,8 @@ function MasterLayout({ username, onLogout }) {
       name: "View Pages",
       items: [
         { name: "View Users", path: "/view/users" },
+        { name: "View Departments", path: "/view/departments" },
+        { name: "View Rooms", path: "/view/rooms" },
         { name: "View Certificates", path: "/view/certificates" },
         { name: "View Certificate Authorities", path: "/view/ca" },
         { name: "View Revoked Certificates", path: "/view/revoked" }
