@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 
 import {
@@ -12,10 +11,14 @@ import Login from "./pages/Login.js";
 import Dashboard from "./pages/Dashboard.js";
 import PlaceholderPage from "./pages/PlaceholderPage.js";
 import MasterLayout from "./layouts/MasterLayout";
+
 import DepartmentMaster from "./pages/masters/DepartmentMaster.js";
-import ViewDepartments from "./pages/view/ViewDepartments.js";
 import RoomMaster from "./pages/masters/RoomMaster.js";
+import GroupMaster from "./pages/masters/GroupMaster.js";
+
+import ViewDepartments from "./pages/view/ViewDepartments.js";
 import ViewRooms from "./pages/view/ViewRooms.js";
+import ViewGroups from "./pages/view/ViewGroups.js";
 
 function App() {
 
@@ -33,6 +36,8 @@ function App() {
     <BrowserRouter>
       <Routes>
 
+        {/* Login Page */}
+
         <Route
           path="/login"
           element={
@@ -41,6 +46,8 @@ function App() {
               : <Login onLogin={handleLogin} />
           }
         />
+
+        {/* Protected Master Layout */}
 
         <Route
           element={
@@ -52,6 +59,8 @@ function App() {
               : <Navigate to="/login" replace />
           }
         >
+
+          {/* Dashboard */}
 
           <Route
             path="/dashboard"
@@ -79,13 +88,22 @@ function App() {
             path="/masters/end-entity"
             element={<PlaceholderPage />}
           />
+
           <Route
             path="/masters/departments"
             element={<DepartmentMaster username={username} />}
-            />
+          />
+
           <Route
             path="/masters/rooms"
             element={<RoomMaster username={username} />}
+          />
+
+          {/* NEW: Group Master */}
+
+          <Route
+            path="/masters/groups"
+            element={<GroupMaster username={username} />}
           />
 
           {/* View Pages */}
@@ -109,6 +127,7 @@ function App() {
             path="/view/revoked"
             element={<PlaceholderPage />}
           />
+
           <Route
             path="/view/departments"
             element={<ViewDepartments />}
@@ -119,6 +138,12 @@ function App() {
             element={<ViewRooms />}
           />
 
+          {/* NEW: View Groups */}
+
+          <Route
+            path="/view/groups"
+            element={<ViewGroups />}
+          />
 
           {/* Administration */}
 
@@ -138,6 +163,8 @@ function App() {
           />
 
         </Route>
+
+        {/* Default Redirect */}
 
         <Route
           path="*"

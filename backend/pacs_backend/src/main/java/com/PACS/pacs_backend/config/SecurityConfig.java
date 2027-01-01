@@ -1,4 +1,3 @@
-
 package com.PACS.pacs_backend.config;
 
 import jakarta.servlet.DispatcherType;
@@ -30,33 +29,62 @@ public class SecurityConfig {
         http
                 .cors(cors -> cors.configurationSource(
                         corsConfigurationSource()))
+
                 .csrf(csrf -> csrf.disable())
+
                 .formLogin(form -> form.disable())
+
                 .httpBasic(basic -> basic.disable())
+
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
                                 SessionCreationPolicy.STATELESS))
+
                 .authorizeHttpRequests(auth -> auth
+
                         .dispatcherTypeMatchers(
                                 DispatcherType.ERROR
                         ).permitAll()
 
-                        .requestMatchers("/api/login").permitAll()
+                        // Login API
+
+                        .requestMatchers(
+                                "/api/login"
+                        ).permitAll()
 
                         // Department APIs - temporary testing
+
                         .requestMatchers(
                                 "/api/saveDepartment",
                                 "/api/getAllDepartments",
                                 "/api/getDepartmentById/*",
                                 "/api/updateDepartment/*",
                                 "/api/deactivateDepartment/*",
-                                "/api/deleteDepartment/*",
+                                "/api/deleteDepartment/*"
+                        ).permitAll()
+
+                        // Room APIs - temporary testing
+
+                        .requestMatchers(
                                 "/api/saveRoom",
                                 "/api/getAllRooms",
                                 "/api/getRoomById/*",
                                 "/api/updateRoom/*",
                                 "/api/deactivateRoom/*"
                         ).permitAll()
+
+                        // Group APIs - temporary testing
+
+                        .requestMatchers(
+                                "/api/saveGroup",
+                                "/api/getAllGroups",
+                                "/api/getGroupById/*",
+                                "/api/updateGroup/*",
+                                "/api/deactivateGroup/*",
+                                "/api/deleteGroup/*"
+                        ).permitAll()
+
+                        // Deny all other requests
 
                         .anyRequest().denyAll()
                 );
@@ -74,7 +102,13 @@ public class SecurityConfig {
                 List.of("http://localhost:5173"));
 
         configuration.setAllowedMethods(
-                List.of("POST","GET","PUT","DELETE", "OPTIONS"));
+                List.of(
+                        "POST",
+                        "GET",
+                        "PUT",
+                        "DELETE",
+                        "OPTIONS"
+                ));
 
         configuration.setAllowedHeaders(
                 List.of("Content-Type"));
@@ -83,7 +117,7 @@ public class SecurityConfig {
                 new UrlBasedCorsConfigurationSource();
 
         source.registerCorsConfiguration(
-                "/api/**", configuration);  //CORS configuration applies to all API endpoints
+                "/api/**", configuration);
 
         return source;
     }
